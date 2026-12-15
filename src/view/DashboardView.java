@@ -1,4 +1,4 @@
-package view;
+package hospital.view;
 
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
@@ -28,7 +28,7 @@ public class DashboardView {
         root.setLeft(sidebar);
         root.setTop(header);
         root.setCenter(contentArea);
-        String css = getClass().getResource("/hospital/resources/DashboardView.css").toExternalForm();
+        String css = getClass().getResource("/resources/DashboardView.css").toExternalForm();
         root.getStylesheets().add(css);
         sidebar.getStyleClass().add("sidebar");
         header.getStyleClass().add("header");
