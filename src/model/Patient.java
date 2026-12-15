@@ -3,7 +3,7 @@ package hospital.model;
 
 import java.io.Serializable;
 
-public abstract class Patient implements Serializable {
+public abstract class Patient implements Serializable, Searchable, Recordable {
 
     private static final long serialVersionUID = 1L;
 
@@ -45,4 +45,22 @@ public abstract class Patient implements Serializable {
     public abstract void displayPatientDetails();
 
     public abstract int calculateTreatmentPriority();
+    @Override
+public boolean matchesSearch(String keyword) {
+    return patientId.equalsIgnoreCase(keyword)
+            || name.toLowerCase().contains(keyword.toLowerCase());
+}
+@Override
+public String getRecordId() {
+    return patientId;
+}
+
+@Override
+public String getRecordDetails() {
+    return "Patient ID: " + patientId
+            + ", Name: " + name
+            + ", Age: " + age
+            + ", Gender: " + gender
+            + ", Phone: " + phoneNumber;
+}
 }
