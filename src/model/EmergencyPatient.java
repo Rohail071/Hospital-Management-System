@@ -1,5 +1,5 @@
 
-package hospital.model;
+package model;
 
 public class EmergencyPatient extends Patient {
 

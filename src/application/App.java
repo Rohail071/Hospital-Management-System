@@ -1,4 +1,4 @@
-package hospital.application;
+package application;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
