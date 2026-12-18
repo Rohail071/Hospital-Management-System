@@ -3,17 +3,15 @@ package model;
 
 import java.io.Serializable;
 
-public class Doctor implements Serializable, Searchable, Recordable {
-
+public class Doctor implements Serializable, Searchable {
     private static final long serialVersionUID = 1L;
-
     private String doctorId;
     private String name;
     private String specialization;
     private String phoneNumber;
 
     public Doctor(String doctorId, String name,
-                  String specialization, String phoneNumber) {
+            String specialization, String phoneNumber) {
         this.doctorId = doctorId;
         this.name = name;
         this.specialization = specialization;
@@ -42,22 +40,22 @@ public class Doctor implements Serializable, Searchable, Recordable {
         System.out.println("Specialization: " + specialization);
         System.out.println("Phone: " + phoneNumber);
     }
-    @Override
-public boolean matchesSearch(String keyword) {
-    return doctorId.equalsIgnoreCase(keyword)
-            || name.toLowerCase().contains(keyword.toLowerCase())
-            || specialization.toLowerCase().contains(keyword.toLowerCase());
-}
-@Override
-public String getRecordId() {
-    return doctorId;
-}
 
-@Override
-public String getRecordDetails() {
-    return "Doctor ID: " + doctorId
-            + ", Name: " + name
-            + ", Specialization: " + specialization
-            + ", Phone: " + phoneNumber;
-}
+    @Override
+    public boolean matchesSearch(String keyword) {
+        return doctorId.equalsIgnoreCase(keyword)
+                || name.toLowerCase().contains(keyword.toLowerCase())
+                || specialization.toLowerCase().contains(keyword.toLowerCase());
+    }
+
+    public String getRecordId() {
+        return doctorId;
+    }
+
+    public String getRecordDetails() {
+        return "Doctor ID: " + doctorId
+                + ", Name: " + name
+                + ", Specialization: " + specialization
+                + ", Phone: " + phoneNumber;
+    }
 }

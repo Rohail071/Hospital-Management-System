@@ -14,12 +14,11 @@ public class Ward implements Serializable {
     private ArrayList<Patient> patients;
 
     public Ward(String wardId, String wardName,
-                Doctor supervisingDoctor) {
+            Doctor supervisingDoctor) {
 
         if (supervisingDoctor == null) {
             throw new IllegalArgumentException(
-                "A ward must have a supervising doctor."
-            );
+                    "A ward must have a supervising doctor.");
         }
 
         this.wardId = wardId;
@@ -55,8 +54,16 @@ public class Ward implements Serializable {
 
     public boolean removePatient(String patientId) {
         return patients.removeIf(
-            patient -> patient.getPatientId().equals(patientId)
-        );
+                patient -> patient.getPatientId().equals(patientId));
+    }
+
+    public boolean assignSupervisingDoctor(Doctor doctor) {
+        if (doctor == null) {
+            return false;
+        }
+
+        this.supervisingDoctor = doctor;
+        return true;
     }
 
     public int getPatientCount() {
@@ -67,8 +74,7 @@ public class Ward implements Serializable {
         System.out.println("Ward ID: " + wardId);
         System.out.println("Ward Name: " + wardName);
         System.out.println(
-            "Supervising Doctor: " + supervisingDoctor.getName()
-        );
+                "Supervising Doctor: " + supervisingDoctor.getName());
         System.out.println("Patient Count: " + patients.size());
     }
 }

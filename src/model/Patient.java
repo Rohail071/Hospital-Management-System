@@ -1,9 +1,8 @@
-
 package model;
 
 import java.io.Serializable;
 
-public abstract class Patient implements Serializable, Searchable, Recordable {
+public abstract class Patient implements Serializable, Searchable {
 
     private static final long serialVersionUID = 1L;
 
@@ -45,22 +44,22 @@ public abstract class Patient implements Serializable, Searchable, Recordable {
     public abstract void displayPatientDetails();
 
     public abstract int calculateTreatmentPriority();
-    @Override
-public boolean matchesSearch(String keyword) {
-    return patientId.equalsIgnoreCase(keyword)
-            || name.toLowerCase().contains(keyword.toLowerCase());
-}
-@Override
-public String getRecordId() {
-    return patientId;
-}
 
-@Override
-public String getRecordDetails() {
-    return "Patient ID: " + patientId
-            + ", Name: " + name
-            + ", Age: " + age
-            + ", Gender: " + gender
-            + ", Phone: " + phoneNumber;
-}
+    @Override
+    public boolean matchesSearch(String keyword) {
+        return patientId.equalsIgnoreCase(keyword)
+                || name.toLowerCase().contains(keyword.toLowerCase());
+    }
+
+    public String getRecordId() {
+        return patientId;
+    }
+
+    public String getRecordDetails() {
+        return "Patient ID: " + patientId
+                + ", Name: " + name
+                + ", Age: " + age
+                + ", Gender: " + gender
+                + ", Phone: " + phoneNumber;
+    }
 }

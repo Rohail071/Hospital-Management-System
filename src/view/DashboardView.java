@@ -1,3 +1,4 @@
+
 package hospital.view;
 
 import javafx.scene.layout.BorderPane;
@@ -9,38 +10,60 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.geometry.Insets;
 
+import model.Hospital;
+import model.Patient;
+import model.EmergencyPatient;
 
 public class DashboardView {
-    BorderPane root = new BorderPane();
-    VBox sidebar = new VBox();
-    HBox header = new HBox();
-    StackPane contentArea = new StackPane();
-    Button dashBtn = new Button("Dashboard");
-    Button patientBtn = new Button("Patients");
-    Button docBtn = new Button("Doctors");
-    Button wardBtn = new Button("Wards");
-    Button searchBtn = new Button("Search & Reports");
 
-    Label title = new Label("Hospital Management System");
-    Label subtitle = new Label("Admin Dashboard");
+    private Hospital hospital;
 
-    public DashboardView() {
+    private BorderPane root = new BorderPane();
+    private VBox sidebar = new VBox();
+    private HBox header = new HBox();
+    private StackPane contentArea = new StackPane();
+
+    private Button dashBtn = new Button("Dashboard");
+    private Button patientBtn = new Button("Patients");
+    private Button docBtn = new Button("Doctors");
+    private Button wardBtn = new Button("Wards");
+    private Button searchBtn = new Button("Search & Reports");
+
+    private Label title = new Label("Hospital Management System");
+    private Label subtitle = new Label("Admin Dashboard");
+
+    private Label patientCountLabel = new Label("0");
+    private Label doctorCountLabel = new Label("0");
+    private Label wardCountLabel = new Label("0");
+    private Label emergencyCountLabel = new Label("0");
+
+    public DashboardView(Hospital hospital) {
+
+        this.hospital = hospital;
+
         root.setLeft(sidebar);
         root.setTop(header);
         root.setCenter(contentArea);
-        String css = getClass().getResource("/resources/DashboardView.css").toExternalForm();
+
+        String css = getClass()
+                .getResource("/resources/DashboardView.css")
+                .toExternalForm();
+
         root.getStylesheets().add(css);
+
         sidebar.getStyleClass().add("sidebar");
         header.getStyleClass().add("header");
         contentArea.getStyleClass().add("contentArea");
         title.getStyleClass().add("appTitle");
         subtitle.getStyleClass().add("appSubtitle");
+
         sidebar.getChildren().addAll(
                 dashBtn,
                 patientBtn,
                 docBtn,
                 wardBtn,
-                searchBtn);
+                searchBtn
+        );
 
         dashBtn.getStyleClass().add("navBtn");
         patientBtn.getStyleClass().add("navBtn");
@@ -48,54 +71,59 @@ public class DashboardView {
         wardBtn.getStyleClass().add("navBtn");
         searchBtn.getStyleClass().add("navBtn");
 
-        header.getChildren().addAll(
-                title,
-                subtitle);
+        header.getChildren().addAll(title, subtitle);
 
         sidebar.setSpacing(10);
         sidebar.setPadding(new Insets(20));
+
         header.setSpacing(15);
         header.setPadding(new Insets(20));
 
         VBox dashboardContent = new VBox(20);
 
-        Label welcome = new Label("Welcome to Hospital Management System");
+        Label welcome = new Label(
+                "Welcome to Hospital Management System"
+        );
+
         Label overview = new Label("Hospital Overview");
 
-        // Statistics cards
         HBox stats = new HBox(15);
 
         VBox patientCard = new VBox(10);
         patientCard.getStyleClass().add("dashboard-card");
         patientCard.getChildren().addAll(
                 new Label("Total Patients"),
-                new Label("0"));
+                patientCountLabel
+        );
 
         VBox doctorCard = new VBox(10);
         doctorCard.getStyleClass().add("dashboard-card");
         doctorCard.getChildren().addAll(
                 new Label("Total Doctors"),
-                new Label("0"));
+                doctorCountLabel
+        );
 
         VBox wardCard = new VBox(10);
         wardCard.getStyleClass().add("dashboard-card");
         wardCard.getChildren().addAll(
                 new Label("Total Wards"),
-                new Label("0"));
+                wardCountLabel
+        );
 
         VBox emergencyCard = new VBox(10);
         emergencyCard.getStyleClass().add("dashboard-card");
         emergencyCard.getChildren().addAll(
                 new Label("Emergency Patients"),
-                new Label("0"));
+                emergencyCountLabel
+        );
 
         stats.getChildren().addAll(
                 patientCard,
                 doctorCard,
                 wardCard,
-                emergencyCard);
+                emergencyCard
+        );
 
-        // Quick actions
         Label quickHeading = new Label("Quick Actions");
 
         HBox quickActions = new HBox(15);
@@ -106,9 +134,11 @@ public class DashboardView {
         addPatient.setOnAction(e -> patientBtn.fire());
         addDoctor.setOnAction(e -> docBtn.fire());
 
-        quickActions.getChildren().addAll(addPatient, addDoctor);
+        quickActions.getChildren().addAll(
+                addPatient,
+                addDoctor
+        );
 
-        // Recent activity
         Label activityHeading = new Label("Recent Activity");
         Label activity = new Label("No recent activity yet.");
 
@@ -119,29 +149,63 @@ public class DashboardView {
                 quickHeading,
                 quickActions,
                 activityHeading,
-                activity);
+                activity
+        );
 
+        updateDashboardStats();
         showContent(dashboardContent);
 
         patientBtn.setOnAction(e -> {
-            PatientView patientView = new PatientView();
+            PatientView patientView = new PatientView(hospital);
             showContent(patientView.getRoot());
         });
+
         docBtn.setOnAction(e -> {
-            DoctorView doctorView = new DoctorView();
+            DoctorView doctorView = new DoctorView(hospital);
             showContent(doctorView.getRoot());
         });
+
         wardBtn.setOnAction(e -> {
-            WardView wardView = new WardView();
+            WardView wardView = new WardView(hospital);
             showContent(wardView.getRoot());
         });
+
         searchBtn.setOnAction(e -> {
-            SearchView searchView = new SearchView();
+            SearchView searchView = new SearchView(hospital);
             showContent(searchView.getRoot());
         });
+
         dashBtn.setOnAction(e -> {
+            updateDashboardStats();
             showContent(dashboardContent);
         });
+    }
+
+    private void updateDashboardStats() {
+
+        patientCountLabel.setText(
+                String.valueOf(hospital.getPatients().size())
+        );
+
+        doctorCountLabel.setText(
+                String.valueOf(hospital.getDoctors().size())
+        );
+
+        wardCountLabel.setText(
+                String.valueOf(hospital.getWards().size())
+        );
+
+        int emergencyCount = 0;
+
+        for (Patient patient : hospital.getPatients()) {
+            if (patient instanceof EmergencyPatient) {
+                emergencyCount++;
+            }
+        }
+
+        emergencyCountLabel.setText(
+                String.valueOf(emergencyCount)
+        );
     }
 
     private void showContent(VBox content) {

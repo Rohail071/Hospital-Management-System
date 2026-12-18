@@ -1,3 +1,4 @@
+
 package persistence;
 
 import java.io.FileInputStream;
@@ -11,49 +12,59 @@ import java.util.List;
 import model.Doctor;
 import model.Hospital;
 import model.Patient;
+import model.Recordable;
 
-public class HospitalPersistence {
+public class HospitalPersistence implements Recordable {
 
     private static final String HOSPITAL_FILE = "hospital.dat";
     private static final String DOCTORS_FILE = "doctors.dat";
     private static final String PATIENTS_FILE = "patients.dat";
 
-    public static boolean saveHospital(Hospital hospital) {
+    @Override
+    public boolean saveHospital(Hospital hospital) {
         if (hospital == null) {
             return false;
         }
+
         return saveList(HOSPITAL_FILE, List.of(hospital));
     }
 
-    public static Hospital loadHospital() {
+    @Override
+    public Hospital loadHospital() {
         List<Hospital> list = loadList(HOSPITAL_FILE);
+
         if (list == null || list.isEmpty()) {
             return null;
         }
+
         return list.get(0);
     }
 
-    public static boolean saveDoctors(List<Doctor> doctors) {
+    public boolean saveDoctors(List<Doctor> doctors) {
         return saveList(DOCTORS_FILE, doctors);
     }
 
-    public static List<Doctor> loadDoctors() {
+    public List<Doctor> loadDoctors() {
         List<Doctor> list = loadList(DOCTORS_FILE);
+
         if (list == null) {
             return new ArrayList<>();
         }
+
         return list;
     }
 
-    public static boolean savePatients(List<Patient> patients) {
+    public boolean savePatients(List<Patient> patients) {
         return saveList(PATIENTS_FILE, patients);
     }
 
-    public static List<Patient> loadPatients() {
+    public List<Patient> loadPatients() {
         List<Patient> list = loadList(PATIENTS_FILE);
+
         if (list == null) {
             return new ArrayList<>();
         }
+
         return list;
     }
 
@@ -80,15 +91,18 @@ public class HospitalPersistence {
              ObjectInputStream objectIn = new ObjectInputStream(fileIn)) {
 
             Object obj = objectIn.readObject();
+
             if (obj instanceof List<?>) {
                 return (List<T>) obj;
             }
+
             System.out.println("Invalid data in " + fileName);
             return null;
 
         } catch (java.io.FileNotFoundException e) {
             System.out.println("No saved file yet: " + fileName);
             return null;
+
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error loading " + fileName + ": " + e.getMessage());
             return null;

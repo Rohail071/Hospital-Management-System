@@ -1,16 +1,11 @@
-
 package model;
 
 public class RegularPatient extends Patient {
-
     private static final long serialVersionUID = 1L;
-
     private String illness;
 
     public RegularPatient(String patientId, String name, int age,
-                          String gender, String phoneNumber,
-                          String illness) {
-
+            String gender, String phoneNumber, String illness) {
         super(patientId, name, age, gender, phoneNumber);
         this.illness = illness;
     }
@@ -27,7 +22,7 @@ public class RegularPatient extends Patient {
         System.out.println("Age: " + getAge());
         System.out.println("Gender: " + getGender());
         System.out.println("Phone: " + getPhoneNumber());
-        System.out.println("Illness: " + illness);
+        System.out.println("Illness: " + getIllness());
     }
 
     @Override

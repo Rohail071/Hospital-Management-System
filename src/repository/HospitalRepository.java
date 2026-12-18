@@ -1,12 +1,11 @@
-
 package repository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 
 public class HospitalRepository<T> {
-
-    private ArrayList<T> records;
+    private final ArrayList<T> records;
 
     public HospitalRepository() {
         records = new ArrayList<>();
@@ -25,9 +24,17 @@ public class HospitalRepository<T> {
         return records.remove(record);
     }
 
-    public T search(T record) {
+    public boolean removeIf(Predicate<T> condition) {
+        return records.removeIf(condition);
+    }
+
+    public T search(Predicate<T> condition) {
+        if (condition == null) {
+            return null;
+        }
+
         for (T item : records) {
-            if (item.equals(record)) {
+            if (condition.test(item)) {
                 return item;
             }
         }
@@ -37,6 +44,12 @@ public class HospitalRepository<T> {
 
     public List<T> getAll() {
         return new ArrayList<>(records);
+    }
+
+    public void displayAll() {
+        for (T record : records) {
+            System.out.println(record);
+        }
     }
 
     public int count() {

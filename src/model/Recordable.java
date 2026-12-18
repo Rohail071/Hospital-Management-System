@@ -2,8 +2,7 @@ package model;
 
 public interface Recordable {
 
-    String getRecordId();
+    boolean saveHospital(Hospital hospital);
 
-    String getRecordDetails();
-
+    Hospital loadHospital();
 }

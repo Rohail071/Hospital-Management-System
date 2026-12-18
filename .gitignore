@@ -1,1 +1,13 @@
+# Compiled Java files
 *.class
+
+# Serialized data files
+*.dat
+
+# Build output
+out/
+bin/
+
+# IDE files
+.idea/
+*.iml

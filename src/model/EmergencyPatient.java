@@ -2,18 +2,14 @@
 package model;
 
 public class EmergencyPatient extends Patient {
-
     private static final long serialVersionUID = 1L;
-
     private int emergencyLevel;
     private String condition;
 
     public EmergencyPatient(String patientId, String name, int age,
                             String gender, String phoneNumber,
                             int emergencyLevel, String condition) {
-
         super(patientId, name, age, gender, phoneNumber);
-
         if (emergencyLevel < 1 || emergencyLevel > 5) {
             throw new IllegalArgumentException(
                 "Emergency level must be between 1 and 5."
@@ -40,8 +36,8 @@ public class EmergencyPatient extends Patient {
         System.out.println("Age: " + getAge());
         System.out.println("Gender: " + getGender());
         System.out.println("Phone: " + getPhoneNumber());
-        System.out.println("Emergency Level: " + emergencyLevel);
-        System.out.println("Condition: " + condition);
+        System.out.println("Emergency Level: " + getEmergencyLevel());
+        System.out.println("Condition: " + getCondition());
     }
 
     @Override
