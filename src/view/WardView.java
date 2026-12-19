@@ -1,4 +1,4 @@
-package hospital.view;
+package view;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
@@ -156,7 +156,6 @@ public class WardView {
             return;
         }
 
-        // Prevent orphaning admitted patients when a ward is removed.
         if (selectedWard.getPatientCount() > 0) {
             showWarning("This ward still has admitted patients. Discharge all patients before deleting it.");
             return;

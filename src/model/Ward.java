@@ -1,4 +1,3 @@
-
 package model;
 
 import java.io.Serializable;
@@ -73,8 +72,7 @@ public class Ward implements Serializable {
     public void displayWardDetails() {
         System.out.println("Ward ID: " + wardId);
         System.out.println("Ward Name: " + wardName);
-        System.out.println(
-                "Supervising Doctor: " + supervisingDoctor.getName());
+        System.out.println("Supervising Doctor: " + supervisingDoctor.getName());
         System.out.println("Patient Count: " + patients.size());
     }
 }

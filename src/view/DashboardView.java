@@ -1,14 +1,16 @@
-
-package hospital.view;
+package view;
 
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Priority;
 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 
 import model.Hospital;
 import model.Patient;
@@ -45,24 +47,19 @@ public class DashboardView {
         root.setTop(header);
         root.setCenter(contentArea);
 
-        String css = getClass()
-                .getResource("/resources/DashboardView.css")
-                .toExternalForm();
+        String css = getClass().getResource("/resources/DashboardView.css").toExternalForm();
 
         root.getStylesheets().add(css);
 
         sidebar.getStyleClass().add("sidebar");
         header.getStyleClass().add("header");
         contentArea.getStyleClass().add("contentArea");
+
         title.getStyleClass().add("appTitle");
         subtitle.getStyleClass().add("appSubtitle");
 
         sidebar.getChildren().addAll(
-                dashBtn,
-                patientBtn,
-                docBtn,
-                wardBtn,
-                searchBtn
+                dashBtn, patientBtn, docBtn, wardBtn, searchBtn
         );
 
         dashBtn.getStyleClass().add("navBtn");
@@ -79,54 +76,66 @@ public class DashboardView {
         header.setSpacing(15);
         header.setPadding(new Insets(20));
 
-        VBox dashboardContent = new VBox(20);
+        VBox dashboardContent = new VBox(25);
+        dashboardContent.setPadding(new Insets(30));
+        dashboardContent.setAlignment(Pos.TOP_LEFT);
 
-        Label welcome = new Label(
-                "Welcome to Hospital Management System"
+        Label welcome = new Label("Welcome to Hospital Management System");
+
+        welcome.setStyle(
+                "-fx-font-size: 26px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #172554;"
         );
 
         Label overview = new Label("Hospital Overview");
 
-        HBox stats = new HBox(15);
-
-        VBox patientCard = new VBox(10);
-        patientCard.getStyleClass().add("dashboard-card");
-        patientCard.getChildren().addAll(
-                new Label("Total Patients"),
-                patientCountLabel
+        overview.setStyle(
+                "-fx-font-size: 22px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #334155;"
         );
 
-        VBox doctorCard = new VBox(10);
-        doctorCard.getStyleClass().add("dashboard-card");
-        doctorCard.getChildren().addAll(
-                new Label("Total Doctors"),
-                doctorCountLabel
-        );
+        VBox stats = new VBox(20);
+        stats.setMaxWidth(Double.MAX_VALUE);
 
-        VBox wardCard = new VBox(10);
-        wardCard.getStyleClass().add("dashboard-card");
-        wardCard.getChildren().addAll(
-                new Label("Total Wards"),
-                wardCountLabel
-        );
+        HBox firstRow = new HBox(20);
+        HBox secondRow = new HBox(20);
 
-        VBox emergencyCard = new VBox(10);
-        emergencyCard.getStyleClass().add("dashboard-card");
-        emergencyCard.getChildren().addAll(
-                new Label("Emergency Patients"),
-                emergencyCountLabel
-        );
+        firstRow.setAlignment(Pos.CENTER_LEFT);
+        secondRow.setAlignment(Pos.CENTER_LEFT);
 
-        stats.getChildren().addAll(
-                patientCard,
-                doctorCard,
-                wardCard,
-                emergencyCard
-        );
+        firstRow.setMaxWidth(Double.MAX_VALUE);
+        secondRow.setMaxWidth(Double.MAX_VALUE);
 
+        VBox patientCard = createCard("Total Patients", patientCountLabel,
+                "#1E40AF", "#1D4ED8");
+        VBox doctorCard = createCard("Total Doctors", doctorCountLabel,
+                "#1E40AF", "#1E40AF");
+        VBox wardCard = createCard("Total Wards", wardCountLabel,
+                "#1E40AF", "#1E40AF");
+
+        VBox emergencyCard = createCard("Emergency Patients",
+                emergencyCountLabel, "#991B1B", "#DC2626");
+
+        HBox.setHgrow(patientCard, Priority.ALWAYS);
+        HBox.setHgrow(doctorCard, Priority.ALWAYS);
+        HBox.setHgrow(wardCard, Priority.ALWAYS);
+        HBox.setHgrow(emergencyCard, Priority.ALWAYS);
+
+        firstRow.getChildren().addAll(patientCard, doctorCard);
+        secondRow.getChildren().addAll(wardCard, emergencyCard);
+
+        stats.getChildren().addAll(firstRow, secondRow);
         Label quickHeading = new Label("Quick Actions");
 
+        quickHeading.setStyle(
+                "-fx-font-size: 24px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: #334155;"
+        );
         HBox quickActions = new HBox(15);
+        quickActions.setAlignment(Pos.CENTER_LEFT);
 
         Button addPatient = new Button("Register Patient");
         Button addDoctor = new Button("Register Doctor");
@@ -134,27 +143,18 @@ public class DashboardView {
         addPatient.setOnAction(e -> patientBtn.fire());
         addDoctor.setOnAction(e -> docBtn.fire());
 
-        quickActions.getChildren().addAll(
-                addPatient,
-                addDoctor
-        );
-
-        Label activityHeading = new Label("Recent Activity");
-        Label activity = new Label("No recent activity yet.");
+        quickActions.getChildren().addAll(addPatient, addDoctor);
 
         dashboardContent.getChildren().addAll(
                 welcome,
                 overview,
                 stats,
                 quickHeading,
-                quickActions,
-                activityHeading,
-                activity
+                quickActions
         );
 
         updateDashboardStats();
         showContent(dashboardContent);
-
         patientBtn.setOnAction(e -> {
             PatientView patientView = new PatientView(hospital);
             showContent(patientView.getRoot());
@@ -179,6 +179,48 @@ public class DashboardView {
             updateDashboardStats();
             showContent(dashboardContent);
         });
+    }
+
+    private VBox createCard(
+            String heading,
+            Label countLabel,
+            String headingColor,
+            String countColor
+    ) {
+
+        VBox card = new VBox(15);
+
+        card.setAlignment(Pos.CENTER_LEFT);
+        card.setPadding(new Insets(30));
+        card.setPrefHeight(190);
+        card.setMinWidth(0);
+        card.setMaxWidth(Double.MAX_VALUE);
+
+        card.setStyle(
+                "-fx-background-color: white;" +
+                "-fx-background-radius: 12;" +
+                "-fx-border-color: #E2E8F0;" +
+                "-fx-border-radius: 12;" +
+                "-fx-border-width: 1;"
+        );
+
+        Label cardHeading = new Label(heading);
+
+        cardHeading.setStyle(
+                "-fx-font-size: 23px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: " + headingColor + ";"
+        );
+
+        countLabel.setStyle(
+                "-fx-font-size: 55px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: " + countColor + ";"
+        );
+
+        card.getChildren().addAll(cardHeading, countLabel);
+
+        return card;
     }
 
     private void updateDashboardStats() {

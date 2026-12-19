@@ -10,4 +10,6 @@ bin/
 
 # IDE files
 .idea/
-*.iml
+*.
+
+.vscode/

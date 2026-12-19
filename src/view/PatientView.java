@@ -1,5 +1,4 @@
-
-package hospital.view;
+package view;
 
 import javafx.geometry.Insets;
 import javafx.scene.control.*;
