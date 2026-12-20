@@ -35,7 +35,7 @@ public class HospitalPersistence implements Recordable {
         return list.get(0);
     }
 
-    private static boolean saveList(String fileName, List<?> data) {
+    private static <T> boolean saveList(String fileName, List<T> data) {
         if (data == null) {
             return false;
         }
