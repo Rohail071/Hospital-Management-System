@@ -1,3 +1,4 @@
+
 package persistence;
 
 import java.io.FileInputStream;
@@ -5,19 +6,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.util.ArrayList;
 import java.util.List;
 
-import model.Doctor;
 import model.Hospital;
-import model.Patient;
 import model.Recordable;
 
 public class HospitalPersistence implements Recordable {
 
     private static final String HOSPITAL_FILE = "hospital.dat";
-    private static final String DOCTORS_FILE = "doctors.dat";
-    private static final String PATIENTS_FILE = "patients.dat";
 
     @Override
     public boolean saveHospital(Hospital hospital) {
@@ -37,34 +33,6 @@ public class HospitalPersistence implements Recordable {
         }
 
         return list.get(0);
-    }
-
-    public boolean saveDoctors(List<Doctor> doctors) {
-        return saveList(DOCTORS_FILE, doctors);
-    }
-
-    public List<Doctor> loadDoctors() {
-        List<Doctor> list = loadList(DOCTORS_FILE);
-
-        if (list == null) {
-            return new ArrayList<>();
-        }
-
-        return list;
-    }
-
-    public boolean savePatients(List<Patient> patients) {
-        return saveList(PATIENTS_FILE, patients);
-    }
-
-    public List<Patient> loadPatients() {
-        List<Patient> list = loadList(PATIENTS_FILE);
-
-        if (list == null) {
-            return new ArrayList<>();
-        }
-
-        return list;
     }
 
     private static boolean saveList(String fileName, List<?> data) {
