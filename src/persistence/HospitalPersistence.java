@@ -41,7 +41,7 @@ public class HospitalPersistence implements Recordable {
         }
 
         try (FileOutputStream fileOut = new FileOutputStream(fileName);
-             ObjectOutputStream objectOut = new ObjectOutputStream(fileOut)) {
+                ObjectOutputStream objectOut = new ObjectOutputStream(fileOut)) {
 
             objectOut.writeObject(data);
             return true;
@@ -55,11 +55,11 @@ public class HospitalPersistence implements Recordable {
     @SuppressWarnings("unchecked")
     private static <T> List<T> loadList(String fileName) {
         try (FileInputStream fileIn = new FileInputStream(fileName);
-             ObjectInputStream objectIn = new ObjectInputStream(fileIn)) {
+                ObjectInputStream objectIn = new ObjectInputStream(fileIn)) {
 
             Object obj = objectIn.readObject();
 
-            if (obj instanceof List<?>) {
+            if (obj instanceof List) {
                 return (List<T>) obj;
             }
 
