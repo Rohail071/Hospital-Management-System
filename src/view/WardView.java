@@ -67,6 +67,7 @@ public class WardView {
         dischargeForm.setVgap(15);
         dischargeForm.add(dischargePatientSelect, 0, 0);
         dischargeForm.add(dischargeBtn, 1, 0);
+        
         Label wardTableHeading = new Label("Registered Wards");
         VBox wardTableSection = new VBox(10, wardTableHeading, wardTable, deleteWardBtn);
         Label patientTableHeading = new Label("Patients in Selected Ward");

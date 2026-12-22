@@ -215,6 +215,7 @@ public class PatientView {
             }
             return new SimpleStringProperty("Regular");
         });
+
         TableColumn<Patient, String> levelCol = new TableColumn<>("Emergency Level");
         levelCol.setCellValueFactory(data -> {
             Patient patient = data.getValue();
@@ -228,6 +229,7 @@ public class PatientView {
 
             return new SimpleStringProperty("-");
         });
+        
         patientTable.getColumns().setAll(
                 idCol, nameCol, ageCol, genderCol,
                 phoneCol, typeCol, levelCol);
